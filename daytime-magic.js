@@ -14,6 +14,19 @@
     }
   }
 
+  var content = document.getElementById('content');
+  var label = document.getElementById('label');
+  var rails = document.querySelectorAll('.daytime-magic');
+  if ((!content && !label) || !rails.length) return;
+
+  var strip = document.createElement('div');
+  strip.className = 'daytime-magic-strip';
+  strip.setAttribute('aria-hidden', 'true');
+  if (content) content.parentNode.insertBefore(strip, content);
+  else label.appendChild(strip);
+
+  for (var i = 0; i < rails.length; i++) strip.appendChild(rails[i]);
+
   function updateDaytime() {
     var now = new Date();
     var hour = formatter ? parseInt(formatter.format(now), 10) : eastern(now).getUTCHours();

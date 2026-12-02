@@ -1,42 +1,67 @@
-/* Keep the sprites in the board's outer gutters, outside its content area. */
-.daytime-magic {
+/* A dedicated strip keeps the full-size sprites clear of board content. */
+.daytime-magic-strip {
   display: none;
-  position: fixed;
-  top: 43%;
-  bottom: 12%;
-  width: 16px;
-  max-width: 2.5%;
+  position: relative;
+  height: 36px;
+  flex: 0 0 36px;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
 }
 
-.daytime-magic--left { left: 0; }
-.daytime-magic--right { right: 0; }
-
-body[data-daytime-magic][data-park="0"]:not(.night):not([data-tv-night]) .daytime-magic,
-body[data-daytime-magic][data-park="3"]:not(.night):not([data-tv-night]) .daytime-magic {
+body[data-daytime-magic][data-park="0"]:not(.night):not([data-tv-night]) .daytime-magic-strip,
+body[data-daytime-magic][data-park="3"]:not(.night):not([data-tv-night]) .daytime-magic-strip {
   display: block;
+}
+
+/* The TV label has clear space between its text and page counter. */
+#label .daytime-magic-strip {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  right: 25%;
+  height: 30px;
+  transform: translateY(-50%);
+}
+
+.daytime-magic {
+  display: none;
+}
+
+.daytime-magic-strip .daytime-magic {
+  display: block;
+  position: absolute;
+  inset: 0;
+  /* Physical offsets support older TV browsers. */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }
 
 .daytime-magic span {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  animation: daytime-magic-drift 19s linear infinite;
-  animation-delay: -4s;
+  top: 3px;
+  left: 18%;
+  width: 28px;
+  height: 30px;
+  animation: daytime-magic-drift 5s ease-in-out infinite alternate;
 }
 
-.daytime-magic--right span { animation-delay: -9s; }
-.daytime-magic--right span + span { animation-delay: -16s; }
+.daytime-magic--right span {
+  left: 48%;
+  animation-delay: -3s;
+}
+
+.daytime-magic--right span + span {
+  left: 76%;
+  animation-delay: -1s;
+}
 
 .daytime-magic span::before {
   content: '';
   display: block;
   width: 100%;
-  height: 42px;
+  height: 100%;
   background: center / contain no-repeat;
   animation: daytime-magic-sway 4s ease-in-out infinite alternate;
 }
@@ -51,11 +76,8 @@ body[data-park="3"] .daytime-magic span::before {
 }
 
 @keyframes daytime-magic-drift {
-  0% { transform: translateY(100%); opacity: 0; }
-  12% { opacity: .8; }
-  48% { transform: translateY(43%); }
-  86% { opacity: .8; }
-  100% { transform: translateY(-42px); opacity: 0; }
+  from { transform: translate(-13px, 3px); opacity: .82; }
+  to { transform: translate(13px, -3px); opacity: 1; }
 }
 
 @keyframes daytime-magic-sway {
@@ -68,13 +90,6 @@ body[data-park="3"] .daytime-magic span::before {
   to { transform: scaleX(.36); }
 }
 
-@media (min-width: 1500px) {
-  .daytime-magic { width: 28px; }
-}
-
-/* The resort split layout uses a 10px inset, including in landscape. */
-body[data-mode="split"] .daytime-magic { width: 9px; }
-
 @media (prefers-reduced-motion: reduce) {
-  body[data-daytime-magic] .daytime-magic span { display: none; }
+  body[data-daytime-magic] .daytime-magic-strip { display: none !important; }
 }

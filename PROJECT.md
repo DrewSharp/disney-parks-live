@@ -13,7 +13,7 @@ An unofficial, static Walt Disney World display for four parks. The site runs fr
 ## Daytime Magic
 
 - All three regular boards load `daytime-magic.css` and `daytime-magic.js`. Magic Kingdom shows drifting Mickey-shaped balloons and Animal Kingdom shows fluttering yellow butterflies from 07:00 to 19:00 Eastern. The regular overnight countdown also suppresses the effects.
-- Three decorative CSS sprites use transform and opacity animations inside clipped edge gutters. The split resort view uses narrower gutters to clear its map and cards. The sprites ignore pointer input, are hidden from assistive technology, and honor reduced motion. No animation loop, new runtime dependency, or external art request is required.
+- Three decorative CSS sprites use transform and opacity animations inside a dedicated strip above the regular board content or in the center of the TV board label. The sprites ignore pointer input, are hidden from assistive technology, and honor reduced motion. No animation loop, new runtime dependency, or external art request is required.
 - The standard boards use their existing park and overnight state. The TV board exposes its equivalent state from its existing render function and reuses its Eastern timezone conversion. A shared script updates the daylight flag at startup, every 15 seconds, and when tab visibility changes.
 - The existing Magic Window animation and its effects control are scoped to Magic Window. The new board sprites are independent and use the browser's reduced-motion preference.
 
