@@ -27,6 +27,40 @@
 
   for (var i = 0; i < rails.length; i++) strip.appendChild(rails[i]);
 
+  var magicWindow = document.getElementById('magicWindow');
+  if (magicWindow) {
+    var windowStrip = strip.cloneNode(true);
+    windowStrip.className = 'daytime-magic-strip daytime-magic-window';
+    var effectsButton = document.getElementById('magicEffects');
+    var showButton = document.getElementById('magicShow');
+    var controls = document.getElementById('magicControls');
+
+    magicWindow.insertBefore(windowStrip, document.getElementById('magicInfo'));
+
+    function updateWindowEffects() {
+      if (magicWindow.hidden) clearInterval(windowTimer);
+      var enabled = !magicWindow.hidden && effectsButton.textContent === 'Effects: on'
+        && showButton.textContent === 'Night show';
+      if (enabled && !windowStrip.hasAttribute('data-effects-on')) {
+        windowStrip.setAttribute('data-effects-on', '');
+      } else if (!enabled && windowStrip.hasAttribute('data-effects-on')) {
+        windowStrip.removeAttribute('data-effects-on');
+      }
+    }
+
+    var windowTimer;
+    document.getElementById('magicOpen').addEventListener('click', function () {
+      // The canvas updates the night-show countdown on its next frame.
+      windowStrip.removeAttribute('data-effects-on');
+      clearInterval(windowTimer);
+      windowTimer = setInterval(updateWindowEffects, 250);
+    });
+    controls.addEventListener('click', function () {
+      windowStrip.removeAttribute('data-effects-on');
+      if (magicWindow.hidden) clearInterval(windowTimer);
+    });
+  }
+
   function updateDaytime() {
     var now = new Date();
     var hour = formatter ? parseInt(formatter.format(now), 10) : eastern(now).getUTCHours();

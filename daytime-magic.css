@@ -8,8 +8,8 @@
   pointer-events: none;
 }
 
-body[data-daytime-magic][data-park="0"]:not(.night):not([data-tv-night]) .daytime-magic-strip,
-body[data-daytime-magic][data-park="3"]:not(.night):not([data-tv-night]) .daytime-magic-strip {
+body[data-daytime-magic][data-park="0"]:not(.night):not([data-tv-night]) .daytime-magic-strip:not(.daytime-magic-window),
+body[data-daytime-magic][data-park="3"]:not(.night):not([data-tv-night]) .daytime-magic-strip:not(.daytime-magic-window) {
   display: block;
 }
 
@@ -88,6 +88,39 @@ body[data-park="3"] .daytime-magic span::before {
 @keyframes daytime-magic-flutter {
   from { transform: scaleX(1); }
   to { transform: scaleX(.36); }
+}
+
+/* Use the open sky below the controls and above the scene's landmark. */
+body[data-daytime-magic][data-park="0"] #magicWindow:not(.night) .daytime-magic-window[data-effects-on],
+body[data-daytime-magic][data-park="3"] #magicWindow:not(.night) .daytime-magic-window[data-effects-on] {
+  display: block;
+}
+
+#magicWindow .daytime-magic-window {
+  position: absolute;
+  top: 17%;
+  left: 5%;
+  right: 5%;
+  height: 23%;
+}
+
+.daytime-magic-window span {
+  top: 38%;
+  width: 36px;
+  height: 42px;
+  animation-name: daytime-magic-sky-drift;
+  animation-duration: 9s;
+}
+
+.daytime-magic-window .daytime-magic--right span + span { top: 57%; }
+
+@keyframes daytime-magic-sky-drift {
+  from { transform: translate(-20px, 16px); opacity: .78; }
+  to { transform: translate(22px, -20px); opacity: 1; }
+}
+
+@media (max-height: 440px) {
+  #magicWindow .daytime-magic-window { top: 23%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
