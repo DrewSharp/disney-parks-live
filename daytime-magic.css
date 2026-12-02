@@ -1,0 +1,80 @@
+/* Keep the sprites in the board's outer gutters, outside its content area. */
+.daytime-magic {
+  display: none;
+  position: fixed;
+  top: 43%;
+  bottom: 12%;
+  width: 16px;
+  max-width: 2.5%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.daytime-magic--left { left: 0; }
+.daytime-magic--right { right: 0; }
+
+body[data-daytime-magic][data-park="0"]:not(.night):not([data-tv-night]) .daytime-magic,
+body[data-daytime-magic][data-park="3"]:not(.night):not([data-tv-night]) .daytime-magic {
+  display: block;
+}
+
+.daytime-magic span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: daytime-magic-drift 19s linear infinite;
+  animation-delay: -4s;
+}
+
+.daytime-magic--right span { animation-delay: -9s; }
+.daytime-magic--right span + span { animation-delay: -16s; }
+
+.daytime-magic span::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 42px;
+  background: center / contain no-repeat;
+  animation: daytime-magic-sway 4s ease-in-out infinite alternate;
+}
+
+body[data-park="0"] .daytime-magic span::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 48'%3E%3Cpath d='M16 29c8 5-4 10 1 17' fill='none' stroke='%23fff2c1' stroke-width='1.5'/%3E%3Cg fill='%23ec6b8d'%3E%3Ccircle cx='7.5' cy='8' r='7'/%3E%3Ccircle cx='24.5' cy='8' r='7'/%3E%3Cellipse cx='16' cy='18' rx='12' ry='12'/%3E%3C/g%3E%3Cpath d='M8 18c0-3 2-6 5-7' fill='none' stroke='%23ffd2de' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+body[data-park="3"] .daytime-magic span::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M16 12C8-3 0 0 1 8c0 4 3 6 7 6-7 5-1 13 8 3 9 10 15 2 8-3 4 0 7-2 7-6 1-8-7-11-15 4Z' fill='%23ffe060' stroke='%23ad6f18'/%3E%3Cpath d='M16 18v-7l-3-5m3 5 3-5' fill='none' stroke='%2374512a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  animation: daytime-magic-flutter .56s ease-in-out infinite alternate;
+}
+
+@keyframes daytime-magic-drift {
+  0% { transform: translateY(100%); opacity: 0; }
+  12% { opacity: .8; }
+  48% { transform: translateY(43%); }
+  86% { opacity: .8; }
+  100% { transform: translateY(-42px); opacity: 0; }
+}
+
+@keyframes daytime-magic-sway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(9deg); }
+}
+
+@keyframes daytime-magic-flutter {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(.36); }
+}
+
+@media (min-width: 1500px) {
+  .daytime-magic { width: 28px; }
+}
+
+/* The resort split layout uses a 10px inset, including in landscape. */
+body[data-mode="split"] .daytime-magic { width: 9px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-daytime-magic] .daytime-magic span { display: none; }
+}
